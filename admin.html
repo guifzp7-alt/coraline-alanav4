@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070617" />
+  <title>Admin - Alana</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="config.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main class="app admin-app">
+    <div class="sky stars-one" aria-hidden="true"></div>
+    <div class="sky stars-two" aria-hidden="true"></div>
+    <div class="mist" aria-hidden="true"></div>
+    <div class="stitches" aria-hidden="true"></div>
+
+    <section class="admin-panel">
+      <p class="tagline">painel secreto</p>
+      <h1>Admin</h1>
+      <p>Edite textos, nome, música e endpoint da Coraline. Tudo fica salvo neste navegador.</p>
+
+      <form class="admin-form" id="loginForm">
+        <label for="adminPassword">Senha</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Digite a senha" />
+        <button class="btn primary" type="submit">Entrar</button>
+      </form>
+
+      <form class="admin-form is-hidden" id="settingsForm">
+        <label for="nomeInput">Nome principal</label>
+        <input id="nomeInput" type="text" />
+
+        <label for="tituloInput">Título</label>
+        <input id="tituloInput" type="text" />
+
+        <label for="subtituloInput">Subtítulo</label>
+        <textarea id="subtituloInput" rows="4"></textarea>
+
+        <label for="oraculoInput">URL da IA Coraline</label>
+        <input id="oraculoInput" type="url" />
+
+        <label for="musicaInput">Arquivo da música</label>
+        <input id="musicaInput" type="text" placeholder="musica.mp3" />
+
+        <label class="check-line" for="autoplayInput">
+          <input id="autoplayInput" type="checkbox" />
+          <span>tentar tocar a trilha automaticamente</span>
+        </label>
+
+        <div class="admin-actions">
+          <button class="btn primary" type="submit">Salvar</button>
+          <button class="btn secondary" id="resetBtn" type="button">Restaurar</button>
+          <a class="btn secondary admin-link" href="index.html">Ver site</a>
+        </div>
+      </form>
+
+      <section class="history-panel is-hidden" id="historyPanel" aria-label="Histórico do chat">
+        <div class="history-header">
+          <div>
+            <p class="tagline">histórico da Coraline</p>
+            <h2>Chat</h2>
+          </div>
+          <div class="history-actions">
+            <button class="small-action" id="refreshHistoryBtn" type="button">Atualizar</button>
+            <button class="small-action" id="clearHistoryBtn" type="button">Limpar</button>
+          </div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <p class="admin-status" id="adminStatus"></p>
+    </section>
+  </main>
+</body>
+</html>

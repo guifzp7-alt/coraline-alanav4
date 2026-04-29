@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070617" />
+  <meta name="description" content="Um mundo paralelo, romântico e misterioso criado para Alana." />
+  <title>Alana - Outro Mundo</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app" id="app">
+    <div class="sky stars-one" aria-hidden="true"></div>
+    <div class="sky stars-two" aria-hidden="true"></div>
+    <div class="mist" aria-hidden="true"></div>
+    <div class="stitches" aria-hidden="true"></div>
+    <div class="fade" id="fadeLayer" aria-hidden="true"></div>
+
+    <section class="screen intro is-active" id="introScreen" aria-labelledby="siteTitle">
+      <div class="intro-stage">
+        <div class="portal" id="introPortal" aria-hidden="true">
+          <span class="portal-shadow"></span>
+          <span class="tiny-door">
+            <span class="door-stitch"></span>
+            <span class="door-knob"></span>
+          </span>
+        </div>
+
+        <div class="intro-copy">
+          <p class="tagline">uma porta costurada entre luas</p>
+          <h1 id="siteTitle">Alana...</h1>
+          <p class="subtitle" id="siteSubtitle">eu criei um mundo escondido só pra você</p>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="openDoorBtn" type="button">Abrir a pequena porta</button>
+          <button class="btn secondary" id="introMusicBtn" type="button">Tocar trilha</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen world" id="worldScreen" aria-labelledby="worldTitle">
+      <div class="world-grid">
+        <section class="scene" aria-label="Outro mundo">
+          <div class="moon" aria-hidden="true"></div>
+          <button class="cat" id="catBtn" type="button" aria-label="Gato misterioso">
+            <span class="cat-eye left"></span>
+            <span class="cat-eye right"></span>
+          </button>
+          <div class="world-portal" aria-hidden="true">
+            <span class="portal-eye"></span>
+            <span class="portal-name" id="portalName">Alana</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <p class="tagline">o outro mundo acordou</p>
+          <h2 id="worldTitle">Bem-vinda, Alana</h2>
+          <p id="worldMessage">Explore os sinais, encontre a chave e brinque com as estrelas. Coraline espera do outro lado.</p>
+
+          <div class="tabs" role="tablist" aria-label="Exploração">
+            <button class="tab is-active" type="button" data-tab="explore">Explorar</button>
+            <button class="tab" type="button" data-tab="games">Jogos</button>
+            <button class="tab" type="button" data-tab="letters">Cartas</button>
+          </div>
+
+          <div class="tab-panel is-active" id="tabExplore">
+            <div class="relics">
+              <button class="relic" type="button" data-secret="eye"><span class="icon eye"></span><span>Olho</span></button>
+              <button class="relic" type="button" data-secret="button"><span class="icon button-eye"></span><span>Botão</span></button>
+              <button class="relic" type="button" data-secret="key"><span class="icon key"></span><span>Chave</span></button>
+              <button class="relic" type="button" data-secret="thread"><span class="icon thread"></span><span>Costura</span></button>
+            </div>
+            <p class="counter" id="secretCounter">Segredos: 0/4</p>
+          </div>
+
+          <div class="tab-panel" id="tabGames">
+            <div class="game-box">
+              <h3>Jogo da Chave</h3>
+              <p id="keyGameText">A chave está escondida em uma das portas.</p>
+              <div class="door-game" id="doorGame">
+                <button type="button" data-door="0">I</button>
+                <button type="button" data-door="1">II</button>
+                <button type="button" data-door="2">III</button>
+              </div>
+            </div>
+
+            <div class="game-box">
+              <h3>Memória dos Botões</h3>
+              <p id="memoryText">Repita a sequência que o portal piscar.</p>
+              <div class="memory-game" id="memoryGame">
+                <button type="button" data-color="rose" aria-label="Botão rosa"></button>
+                <button type="button" data-color="cyan" aria-label="Botão azul"></button>
+                <button type="button" data-color="violet" aria-label="Botão violeta"></button>
+              </div>
+              <button class="small-action" id="startMemoryBtn" type="button">Começar</button>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tabLetters">
+            <div class="letters">
+              <button type="button" data-letter="0">Carta da Lua</button>
+              <button type="button" data-letter="1">Carta da Chave</button>
+              <button type="button" data-letter="2">Carta do Portal</button>
+            </div>
+            <p class="letter-text" id="letterText">Escolha uma carta para revelar uma mensagem.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <aside class="music-player" aria-label="Player de música">
+      <button class="round-btn" id="musicBtn" type="button" aria-label="Tocar ou pausar trilha">
+        <span id="musicIcon">▶</span>
+      </button>
+      <label for="volumeRange">Volume</label>
+      <input id="volumeRange" type="range" min="0" max="1" value="0.55" step="0.05" />
+      <audio id="audioTrack" preload="none" loop></audio>
+    </aside>
+
+    <button class="chat-fab" id="chatFab" type="button" aria-label="Abrir chat com Coraline">
+      <span class="fab-eye"></span>
+    </button>
+
+    <section class="chat" id="chatPanel" aria-label="Chat com Coraline" aria-hidden="true">
+      <header class="chat-header">
+        <div>
+          <strong>Coraline</strong>
+          <span id="chatStatus">na fresta da porta</span>
+        </div>
+        <button class="close-chat" id="closeChatBtn" type="button" aria-label="Fechar chat">×</button>
+      </header>
+      <div class="messages" id="chatMessages" aria-live="polite"></div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput" type="text" autocomplete="off" placeholder="Fale com Coraline..." />
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
